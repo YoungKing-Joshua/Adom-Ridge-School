@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/*
+ * THEME TOKENS: the single place to rebrand the site.
+ * Every colour, font, radius and width in components comes from here
+ * (as Tailwind utilities like bg-brand / text-muted, or as var(--color-*)).
+ */
+@theme {
+  /* Palette (docs/DESIGN.md) */
+  --color-brand: #153b2e;
+  --color-brand-deep: #0f2a20;
+  --color-accent: #e0a526;
+  --color-accent-hover: #cf951c;
+  --color-terracotta: #c65a32;
+  /* Text-safe terracotta for small eyebrow labels: #c65a32 is ~4.3:1 on white (fails AA at 14px). */
+  --color-terracotta-ink: #b04a24;
+  --color-ivory: #f7f2e8;
+  --color-border: #e1d6bc;
+  --color-text: #1b1b18;
+  --color-muted: #4a4a44;
+  --color-white: #ffffff;
+
+  /* Type scale: 17px body base */
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
+  --text-eyebrow: 0.875rem;
+
+  /* Shape and layout */
+  --radius-card: 16px;
+  --radius-btn: 8px;
+  --container-site: 77.5rem; /* 1240px */
+  --shadow-panel: 0 18px 40px -18px rgb(15 42 32 / 0.28), 0 2px 6px rgb(15 42 32 / 0.06);
+}
+
+/* Fonts come from next/font CSS variables set on <html> in app/layout.tsx */
+@theme inline {
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-white font-sans text-base text-text antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-brand;
+    font-weight: 650;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  /* Anchor targets land below the sticky header (76px) and in-page nav (~52px). */
+  [id] {
+    scroll-margin-top: 8.5rem;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-brand-deep);
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-eyebrow font-bold uppercase text-terracotta-ink;
+    letter-spacing: 0.14em;
+  }
+  .section-y {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+  .skip-link {
+    @apply sr-only;
+  }
+  .skip-link:focus {
+    @apply not-sr-only fixed top-3 left-3 z-50 rounded-btn bg-accent px-4 py-3 font-bold text-brand-deep;
+  }
+}
